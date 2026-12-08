@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+  --ink: #172d2a;
+  --muted: #405550;
+  --paper: #fffcf5;
+  --tint: #f0f2e9;
+  --line: #d6ddd1;
+  --yellow: #f9e45c;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, figure, blockquote { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .23em; }
+a:hover { text-decoration-thickness: .12em; }
+a:focus-visible { outline: 3px solid #b06e12; outline-offset: 5px; }
+.wrap { width: min(70rem, 100% - 3rem); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: 1rem; z-index: 1; padding: .5rem; background: white; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+header { background: #fff; }
+.navigation, nav, .actions, .footnote { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.navigation { min-height: 5.6rem; justify-content: space-between; padding-block: .65rem; }
+.navigation img { width: 8rem; }
+nav a, .header-phone { font-size: .9rem; font-weight: 650; text-decoration: none; }
+nav a:hover, .header-phone:hover { text-decoration: underline; }
+.header-phone { padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 3rem; }
+.hero, footer { background: var(--ink); color: var(--paper); }
+.hero {
+  background: linear-gradient(90deg, #172d2a 15%, #172d2af2 43%, #172d2a55), url('assets/shore.webp') right 55% / auto 135% no-repeat, var(--ink);
+}
+.hero-inner { padding-block: clamp(4rem, 10vw, 8rem); }
+.hero-inner > p:not(.eyebrow) { max-width: 36rem; font-size: 1.16rem; color: #f5f1e6; margin-top: 1.15rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .15em; font-weight: 750; font-size: .75rem; margin-bottom: .8rem; }
+.hero .eyebrow, footer .eyebrow { color: var(--yellow); }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 500; line-height: 1.09; }
+h1 { max-width: 50rem; font-size: clamp(3.1rem, 6.8vw, 6.2rem); letter-spacing: -.056em; }
+h2 { font-size: clamp(2.15rem, 4.5vw, 3.75rem); letter-spacing: -.045em; }
+h3 { font-size: 1.85rem; letter-spacing: -.028em; }
+.actions { margin-top: 1.7rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .8em; border-radius: 3rem; padding: .77rem 1.25rem; background: var(--yellow); color: #182823; font-weight: 750; text-decoration: none; }
+.button:hover { background: #fff08c; }
+.section { padding-block: clamp(3rem, 7vw, 6rem); }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr); gap: clamp(1.6rem, 6vw, 5rem); align-items: center; }
+.portrait { padding: .65rem; border: 1px solid var(--line); }
+.portrait img, .shore { width: 100%; }
+.split h2 + p, .split p + p, h3 + p { margin-top: 1rem; }
+.split p:not(.eyebrow), .services p { color: var(--muted); max-width: 44ch; }
+.split p.credential { display: inline-block; padding-top: .75rem; border-top: 1px solid var(--line); font-size: .88rem; font-weight: 700; }
+.tint { background: var(--tint); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.7rem; }
+.cards > * { padding: clamp(1.2rem, 4vw, 2.2rem); background: var(--paper); border: 1px solid var(--line); }
+.stars { color: #795907; letter-spacing: .17em; }
+.reviews figure { display: flex; flex-direction: column; gap: .75rem; }
+blockquote { font-family: Georgia, serif; font-size: 1.22rem; }
+figcaption { margin-top: auto; color: var(--muted); font-size: .88rem; }
+.services a, .text-link { display: inline-block; margin-top: 1rem; font-weight: 700; }
+.contact { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between; }
+.contact p:last-child { margin-top: .85rem; }
+.contact-links { display: grid; justify-items: start; gap: .85rem; }
+.footnote { border-top: 1px solid #ffffff45; justify-content: space-between; padding-block: 1rem; }
+@media (max-width: 660px) {
+  .wrap { width: calc(100% - 2rem); }
+  .navigation { gap: .55rem; }
+  nav { order: 3; width: 100%; column-gap: 1rem; row-gap: .35rem; padding-block: .35rem; }
+  nav a { font-size: .85rem; }
+  .hero { background-size: cover; background-position: 64% center; background-image: linear-gradient(#172d2adf, #172d2af5), url('assets/shore.webp'); }
+  .split, .cards { grid-template-columns: 1fr; }
+  .portrait { max-width: 26rem; }
+}
